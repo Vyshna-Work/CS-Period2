@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Birthdays</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<h1>Birthdays</h1>
+
+<form action="/" method="post">
+    <input name="name" placeholder="Name" required>
+    <input name="month" type="number" placeholder="Month" min="1" max="12" required>
+    <input name="day" type="number" placeholder="Day" min="1" max="31" required>
+    <button type="submit">Add Birthday</button>
+</form>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Birthday</th>
+    </tr>
+    {% for b in birthdays %}
+    <tr>
+        <td>{{ b.name }}</td>
+        <td>{{ b.month }}/{{ b.day }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
